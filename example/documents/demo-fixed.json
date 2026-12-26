@@ -1,0 +1,25 @@
+{
+  "document": "fixed",
+  "title": "Website rebuild",
+  "client": {"name": "Acme Widgets", "contact": "Pat Example"},
+  "author": "Your Name",
+  "date": "January 4, 2027",
+  "block_hours": 2,
+  "phase_end_items": ["Phase report and check-in"],
+  "phase_end_book": "CLOSE",
+  "hourly_rate": 40,
+  "pricing": {"price": 1200, "equity_discount_pct": 20, "equity_multiple": 2},
+  "phases": [
+    {"name": "Start", "weeks": 1, "items": [
+      {"t": "Kickoff call and access check", "book": "KICK"},
+      {"t": "Sketch of each page", "h": 4}
+    ]},
+    {"name": "Build", "weeks": 2, "items": [
+      {"t": "Static marketing site", "book": "SITE", "h": 8},
+      {"t": "Contact form", "h": 4, "opt": true}
+    ]}
+  ],
+  "extras": [
+    {"name": "Blog", "text": "A simple blog the client can post to.", "h": 6}
+  ]
+}

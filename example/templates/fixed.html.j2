@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>{{ title }}</title>
+<style>
+body{font-family:Helvetica,Arial,sans-serif;font-size:10.5pt;margin:40px 48px;color:#111}
+h1{font-size:20pt;margin:12px 0 2px} h2{font-size:13pt;margin:22px 0 6px}
+.ver{font-size:7.5pt;color:#888} ul{padding-left:18px;margin:4px 0} li{margin:3px 0}
+li.custom{list-style-type:circle} li.book{list-style-type:disc}
+table{border-collapse:collapse;width:100%} td{border-bottom:.5pt solid #ccc;padding:4px 6px}
+td.n{text-align:right}
+</style></head><body>
+<img src="{{ assets.logo }}" alt="logo">
+<div class="ver">v{{ version }}-{{ document_id }}</div>
+<h1>{{ title }}</h1>
+<p>For {{ client.contact }} at {{ client.name }}, from {{ author }}, {{ date }}</p>
+<p><b>{{ calc.price|money }}</b> fixed, {{ calc.weeks }} weeks, {{ calc.total }} hours, paid in {{ calc.core_count }} milestones of {{ calc.share|money }}.</p>
+{% for ph in phases if not ph.get("addon") %}
+<h2>Phase {{ loop.index }}: {{ ph.name }} <span class="ver">{{ ph.when }}, {{ ph.hours }} h</span></h2>
+<ul>{% for i in ph.all_items %}<li class="{{ 'book' if i.get('book') else 'custom' }}">{{ i.t }}{% if i.get('opt') %} (optional){% endif %}</li>{% endfor %}</ul>
+{% endfor %}
+{% if extras %}<h2>Extras</h2>
+<table>{% for x in extras %}<tr><td><b>{{ x.name }}</b>: {{ x.text }}</td><td class="n">{{ x.h }} h</td><td class="n">{{ x.price|money }}</td></tr>{% endfor %}</table>{% endif %}
+<p class="ver">Solid bullets are services from the book; hollow ones are custom work.</p>
+</body></html>

@@ -1,0 +1,4 @@
+id	family	service	done_when	hours	needs
+KICK	Start	Kickoff call and access check	call held and a dated note sent; every login on the needs list tried and marked works or missing	2	client admin invites
+SITE	Build	Static marketing site	every page in the agreed list is live on the client's domain and passes the agreed checks	8	domain access
+CLOSE	Close	Phase report and check-in	report sent and the check-in held	2	
